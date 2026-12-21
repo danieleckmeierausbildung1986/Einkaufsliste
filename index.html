@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f7d4f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14201a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Einkauf">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Einkaufsliste</title>
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>Einkaufsliste</h1>
+      <span id="progress-text" class="progress-text"></span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Fortschritt" id="bar"><div id="bar-fill"></div></div>
+    <nav id="tabs" class="tabs" aria-label="Gerichte-Filter"></nav>
+  </header>
+
+  <main id="list" class="list"></main>
+
+  <footer class="foot">
+    <button id="clear-done" class="btn ghost" type="button">Erledigte löschen</button>
+    <button id="reset" class="btn link" type="button">Startdaten wiederherstellen</button>
+  </footer>
+
+  <button id="add" class="fab" type="button" aria-label="Artikel hinzufügen">+</button>
+
+  <dialog id="dlg">
+    <form id="form" method="dialog">
+      <h2 id="dlg-title">Artikel</h2>
+      <label>Name
+        <input id="f-name" required autocomplete="off" maxlength="80">
+      </label>
+      <label>Menge
+        <input id="f-qty" autocomplete="off" maxlength="40" placeholder="z. B. 500 g">
+      </label>
+      <label>Kategorie
+        <select id="f-cat"></select>
+      </label>
+      <fieldset>
+        <legend>Gerichte</legend>
+        <div id="f-dishes" class="chips"></div>
+      </fieldset>
+      <div class="actions">
+        <button id="f-del" type="button" class="btn danger">Löschen</button>
+        <span class="spacer"></span>
+        <button id="f-cancel" type="button" class="btn ghost">Abbrechen</button>
+        <button type="submit" class="btn primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button value="no" class="btn ghost">Abbrechen</button>
+        <button value="yes" class="btn danger">Ja</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
