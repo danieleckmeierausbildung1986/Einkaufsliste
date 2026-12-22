@@ -110,9 +110,42 @@ function visibleItems() {
 }
 
 function render() {
+  const recipes = activeTab === "recipes";
   renderTabs();
-  renderProgress();
-  renderList();
+  for (const id of ["progress-text", "bar", "share", "share-status", "clear-done", "reset", "add"]) $(id).hidden = recipes;
+  if (recipes) renderRecipes();
+  else { renderProgress(); renderList(); }
+}
+
+/* ---------- Rezepte ---------- */
+// Zutaten eines Gerichts wieder auf "offen" setzen, gelöschte Startartikel neu anlegen
+function addDishToList(dishId) {
+  for (const s of seedItems().filter((i) => i.dishes.includes(dishId))) {
+    if (!items.some((i) => i.name === s.name)) items.push(s);
+  }
+  for (const i of items) if (i.dishes.includes(dishId)) i.done = false;
+  save();
+  activeTab = dishId;
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function renderRecipes() {
+  const root = $("list");
+  root.replaceChildren();
+  for (const d of DISHES) {
+    const r = RECIPES[d.id];
+    if (!r) continue;
+    root.append(el("details", { class: "recipe" },
+      el("summary", {}, el("span", { text: d.name }), el("small", { text: r.time })),
+      el("h3", { text: "Zutaten (ca. 4 Personen)" }),
+      el("ul", {}, ...r.ingredients.map((t) => el("li", { text: t }))),
+      el("p", { class: "extra", text: "Nicht auf der Einkaufsliste: " + r.extra }),
+      el("h3", { text: "Zubereitung" }),
+      el("ol", {}, ...r.steps.map((t) => el("li", { text: t }))),
+      el("button", { class: "btn primary", type: "button", text: "Zutaten auf die Liste setzen", onclick: () => addDishToList(d.id) })
+    ));
+  }
 }
 
 function renderTabs() {
@@ -127,6 +160,7 @@ function renderTabs() {
     nav.append(b);
   };
   mk("all", "Gesamt", items.length);
+  mk("recipes", "Rezepte", DISHES.length);
   for (const d of DISHES) mk(d.id, d.name, items.filter((i) => i.dishes.includes(d.id)).length);
   const sel = nav.querySelector('[aria-selected="true"]');
   if (sel) sel.scrollIntoView({ inline: "center", block: "nearest" });

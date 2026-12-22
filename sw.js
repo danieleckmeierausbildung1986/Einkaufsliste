@@ -1,6 +1,6 @@
-const CACHE = "einkaufsliste-v1";
+const CACHE = "einkaufsliste-v2";
 const ASSETS = [
-  "./", "index.html", "style.css", "app.js", "manifest.json",
+  "./", "index.html", "style.css", "app.js", "recipes.js", "manifest.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 

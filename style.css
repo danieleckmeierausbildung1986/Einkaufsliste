@@ -93,6 +93,15 @@ h1 { font-size: 1.35rem; margin: 0; }
   flex: none; width: var(--tap); height: var(--tap); border: 0; background: none;
   color: var(--muted); font-size: 1.3rem; cursor: pointer; border-radius: var(--radius);
 }
+[hidden] { display: none !important; }
+.recipe { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; padding: 0 14px; }
+.recipe[open] { padding-bottom: 14px; }
+.recipe summary { min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-weight: 600; }
+.recipe summary small { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.recipe h3 { font-size: 1rem; margin: 10px 0 6px; }
+.recipe li { margin-bottom: 6px; }
+.recipe .extra { color: var(--muted); font-size: .9rem; }
+.recipe .btn { width: 100%; }
 .empty { text-align: center; color: var(--muted); padding: 48px 12px; }
 
 .foot {
