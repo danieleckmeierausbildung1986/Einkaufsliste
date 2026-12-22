@@ -247,6 +247,37 @@ function ask(text) {
   });
 }
 
+/* ---------- Teilen ---------- */
+// Text der gerade sichtbaren Liste (Gesamt oder ein Gericht)
+function shareText() {
+  const list = visibleItems();
+  const line = (i) => `- ${i.name}${i.qty ? ` (${i.qty})` : ""}`;
+  const open = list.filter((i) => !i.done);
+  const done = list.filter((i) => i.done);
+  const title = activeTab === "all" ? "Einkaufsliste" : `Einkaufsliste: ${dishName(activeTab)}`;
+  return [
+    title,
+    `\nOffen (${open.length}):`, ...open.map(line),
+    `\nErledigt (${done.length}):`, ...done.map(line)
+  ].join("\n");
+}
+
+$("share").addEventListener("click", async () => {
+  const status = $("share-status");
+  const text = shareText();
+  status.textContent = "";
+  try {
+    if (navigator.share) {
+      await navigator.share({ text });
+    } else {
+      await navigator.clipboard.writeText(text);
+      status.textContent = "Liste kopiert";
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") status.textContent = "Teilen hat nicht geklappt";
+  }
+});
+
 $("clear-done").addEventListener("click", async () => {
   const n = items.filter((i) => i.done).length;
   if (!n) return;

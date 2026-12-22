@@ -108,6 +108,7 @@ h1 { font-size: 1.35rem; margin: 0; }
 .btn.ghost { background: transparent; }
 .btn.link { border: 0; background: none; color: var(--muted); font-weight: 400; font-size: .9rem; text-decoration: underline; }
 .btn:disabled { opacity: .4; }
+.share-status { color: var(--muted); font-size: .9rem; min-height: 1.3em; }
 
 .fab {
   position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom));
