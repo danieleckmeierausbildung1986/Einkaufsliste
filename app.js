@@ -87,7 +87,7 @@ let activeTab = "all";
 let editingId = null;
 
 function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) { /* Speicher voll/gesperrt */ }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); syncChanged(); } catch (e) { /* Speicher voll/gesperrt */ }
 }
 
 const $ = (id) => document.getElementById(id);
@@ -112,7 +112,7 @@ function visibleItems() {
 function render() {
   const recipes = activeTab === "recipes";
   renderTabs();
-  for (const id of ["progress-text", "bar", "share", "share-status", "clear-done", "reset", "add"]) $(id).hidden = recipes;
+  for (const id of ["progress-text", "bar", "share", "share-status", "clear-done", "reset", "add", "sync-setup", "sync-status"]) $(id).hidden = recipes;
   if (recipes) renderRecipes();
   else { renderProgress(); renderList(); }
 }
@@ -337,6 +337,7 @@ window.addEventListener("storage", (e) => {
 
 buildFormOptions();
 render();
+setupSync();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

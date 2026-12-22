@@ -31,6 +31,8 @@
     <button id="share" class="btn primary" type="button">Liste teilen</button>
     <span id="share-status" class="share-status" role="status"></span>
     <button id="clear-done"class="btn ghost" type="button">Erledigte löschen</button>
+    <span id="sync-status" class="share-status" role="status"></span>
+    <button id="sync-setup" class="btn link" type="button">Sicherung einrichten</button>
     <button id="reset" class="btn link" type="button">Startdaten wiederherstellen</button>
   </footer>
 
@@ -72,7 +74,23 @@
     </form>
   </dialog>
 
+  <dialog id="sync-dlg">
+    <form id="sync-form" method="dialog">
+      <h2>Sicherung bei GitHub</h2>
+      <label>Zugangsschlüssel
+        <input id="sync-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      </label>
+      <div class="actions">
+        <button id="sync-off" type="button" class="btn danger">Ausschalten</button>
+        <span class="spacer"></span>
+        <button id="sync-cancel" type="button" class="btn ghost">Abbrechen</button>
+        <button type="submit" class="btn primary">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="recipes.js"></script>
+  <script src="sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

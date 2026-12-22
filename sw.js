@@ -1,6 +1,6 @@
-const CACHE = "einkaufsliste-v2";
+const CACHE = "einkaufsliste-v3";
 const ASSETS = [
-  "./", "index.html", "style.css", "app.js", "recipes.js", "manifest.json",
+  "./", "index.html", "style.css", "app.js", "recipes.js", "sync.js", "manifest.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 
@@ -18,11 +18,12 @@ self.addEventListener("activate", (e) => {
 
 // Netzwerk zuerst (damit Updates ankommen), bei Offline aus dem Cache
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  // Fremde Adressen (GitHub-API) nie abfangen oder cachen
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        if (res.ok && new URL(e.request.url).origin === location.origin) {
+        if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy));
         }
