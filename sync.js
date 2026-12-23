@@ -1,6 +1,6 @@
 "use strict";
 
-// Sichert den Stand als stand.json in ein privates GitHub-Repo (nur Hochladen).
+// Sichert den Stand als stand.json in ein privates GitHub-Repo und holt neue Artikel aus neu.json.
 const SYNC_URL = "https://api.github.com/repos/danieleckmeierausbildung1986/Einkaufsliste-Stand/contents/stand.json";
 const TOKEN_KEY = "einkaufsliste.token";
 const DIRTY_KEY = "einkaufsliste.dirty";
@@ -73,6 +73,43 @@ async function syncNow() {
   }
 }
 
+const INBOX_URL = SYNC_URL.replace("stand.json", "neu.json");
+const APPLIED_KEY = "einkaufsliste.applied";
+let pulling = false;
+
+// Jeder Eintrag in neu.json wird genau einmal übernommen (Merkliste über die id)
+async function pullInbox() {
+  const token = syncToken();
+  if (!token || pulling) return;
+  pulling = true;
+  try {
+    const res = await fetch(INBOX_URL, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json" },
+      cache: "no-store"
+    });
+    if (!res.ok) return; // 404 = noch nichts da
+    const applied = new Set(JSON.parse(localStorage.getItem(APPLIED_KEY) || "[]"));
+    const fresh = (await res.json()).filter((e) => e && e.id && e.name && !applied.has(e.id));
+    if (!fresh.length) return;
+    for (const e of fresh) {
+      const hit = items.find((i) => i.name.toLowerCase() === e.name.toLowerCase());
+      if (hit) {
+        hit.done = false;
+        if (e.menge) hit.qty = e.menge;
+      } else {
+        items.push({ id: newId(), name: e.name, qty: e.menge || "", cat: e.kategorie || "Sonstiges", done: false, dishes: [] });
+      }
+      applied.add(e.id);
+    }
+    save();
+    localStorage.setItem(APPLIED_KEY, JSON.stringify([...applied]));
+    render();
+    syncStatus(`${fresh.length} neue Artikel übernommen`);
+  } catch (e) { /* offline: beim nächsten Mal */ } finally {
+    pulling = false;
+  }
+}
+
 function setupSync() {
   const dlg = document.getElementById("sync-dlg");
   const input = document.getElementById("sync-token");
@@ -90,6 +127,7 @@ function setupSync() {
     dlg.close();
     syncStatus("Sichere …");
     syncChanged();
+    pullInbox();
   });
   document.getElementById("sync-cancel").addEventListener("click", () => dlg.close());
   document.getElementById("sync-off").addEventListener("click", () => {
@@ -98,7 +136,8 @@ function setupSync() {
     dlg.close();
     syncStatus("");
   });
-  window.addEventListener("online", () => scheduleSync(500));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleSync(500); });
+  window.addEventListener("online", () => { pullInbox(); scheduleSync(500); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { pullInbox(); scheduleSync(500); } });
+  pullInbox();
   scheduleSync(500);
 }
