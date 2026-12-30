@@ -14,7 +14,8 @@ const DISHES = [
   { id: "spaetzle", name: "Käsespätzle" },
   { id: "bolognese", name: "Nudeln Bolognese" },
   { id: "ofen", name: "Ofenkartoffeln" },
-  { id: "pfann", name: "Pfannkuchen" }
+  { id: "pfann", name: "Pfannkuchen" },
+  { id: "biskoff", name: "Biskoff Dessert" }
 ];
 
 // [Name, Menge, Kategorie, [Gerichte]]
@@ -51,13 +52,20 @@ const SEED = [
   ["Spätzle", "600 g", "Nudeln & Teigwaren", ["spaetzle"]],
   ["Bergkäse gerieben", "300 g", "Milchprodukte", ["spaetzle", "bolognese"]],
   ["Röstzwiebeln fertig", "1 Packung", "Sonstiges", ["spaetzle"]],
-  ["Butter", "50 g", "Milchprodukte", ["spaetzle"]],
+  ["Butter", "170 g", "Milchprodukte", ["spaetzle", "biskoff"]],
 
   ["Quark für Kräuterquark", "500 g", "Milchprodukte", ["ofen"]],
 
   ["Mehl", "300 g", "Backzutaten", ["pfann"]],
   ["Eier", "4 Stück", "Sonstiges", ["pfann"]],
-  ["Milch", "500 ml", "Milchprodukte", ["pfann"]]
+  ["Milch", "740 ml", "Milchprodukte", ["pfann", "biskoff"]],
+
+  ["Karamellkekse (Lotus)", "200 g + Menge für die Creme", "Backzutaten", ["biskoff"]],
+  ["Gezuckerte Kondensmilch", "360 g", "Milchprodukte", ["biskoff"]],
+  ["Mascarpone", "500 g", "Milchprodukte", ["biskoff"]],
+  ["Sahne", "400 ml", "Milchprodukte", ["biskoff"]],
+  ["Puderzucker", "80 g", "Backzutaten", ["biskoff"]],
+  ["Vanillezucker", "1 Prise", "Backzutaten", ["biskoff"]]
 ];
 
 let seq = 0;
@@ -138,7 +146,7 @@ function renderRecipes() {
     if (!r) continue;
     root.append(el("details", { class: "recipe" },
       el("summary", {}, el("span", { text: d.name }), el("small", { text: r.time })),
-      el("h3", { text: "Zutaten (ca. 4 Personen)" }),
+      el("h3", { text: `Zutaten (${r.servings || "ca. 4 Personen"})` }),
       el("ul", {}, ...r.ingredients.map((t) => el("li", { text: t }))),
       el("p", { class: "extra", text: "Nicht auf der Einkaufsliste: " + r.extra }),
       el("h3", { text: "Zubereitung" }),
@@ -335,7 +343,25 @@ window.addEventListener("storage", (e) => {
   if (e.key === STORAGE_KEY) { items = load(); render(); }
 });
 
+// Einmalig: Biskoff Dessert in eine schon gespeicherte Liste übernehmen
+function addBiskoffOnce() {
+  if (localStorage.getItem("einkaufsliste.biskoff")) return;
+  for (const s of seedItems().filter((i) => i.dishes.includes("biskoff"))) {
+    const hit = items.find((i) => i.name.toLowerCase() === s.name.toLowerCase());
+    if (hit) {
+      hit.qty = s.qty;
+      hit.done = false;
+      if (!hit.dishes.includes("biskoff")) hit.dishes.push("biskoff");
+    } else {
+      items.push(s);
+    }
+  }
+  save();
+  localStorage.setItem("einkaufsliste.biskoff", "1");
+}
+
 buildFormOptions();
+addBiskoffOnce();
 render();
 setupSync();
 

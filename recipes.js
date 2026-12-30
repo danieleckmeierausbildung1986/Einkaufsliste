@@ -69,6 +69,18 @@ const RECIPES = {
       "Kartoffeln aufschneiden und mit dem Kräuterquark füllen."
     ]
   },
+  biskoff: {
+    time: "ca. 30 Min. + Kühlen",
+    servings: "ca. 8–10 Portionen",
+    ingredients: ["Karamellkekse (Lotus) für die Creme (Menge noch offen)", "120 g Butter", "240 ml Milch", "360 g gezuckerte Kondensmilch", "500 g Mascarpone", "400 ml Sahne", "80 g Puderzucker", "1 Prise Vanillezucker", "200 g Karamellkekse zum Schichten und Garnieren"],
+    extra: "nichts",
+    steps: [
+      "Kekse für die Creme fein zerbröseln. Mit Butter, Milch und Kondensmilch bei kleiner Hitze zu einer glatten Creme rühren, abkühlen lassen.",
+      "Sahne steif schlagen. Mascarpone mit Puderzucker und Vanillezucker glatt rühren, Sahne unterheben.",
+      "In einer Form oder in Gläsern abwechselnd Kekse, Mascarponecreme und Karamellcreme schichten.",
+      "Mindestens 4 Stunden kalt stellen, vor dem Servieren mit Keksbröseln garnieren."
+    ]
+  },
   pfann: {
     time: "ca. 30 Min.",
     ingredients: ["300 g Mehl", "4 Eier", "500 ml Milch"],
