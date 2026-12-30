@@ -72,7 +72,7 @@ const RECIPES = {
   biskoff: {
     time: "ca. 30 Min. + Kühlen",
     servings: "ca. 8–10 Portionen",
-    ingredients: ["Karamellkekse (Lotus) für die Creme (Menge noch offen)", "120 g Butter", "240 ml Milch", "360 g gezuckerte Kondensmilch", "500 g Mascarpone", "400 ml Sahne", "80 g Puderzucker", "1 Prise Vanillezucker", "200 g Karamellkekse zum Schichten und Garnieren"],
+    ingredients: ["600 g Karamellkekse (Lotus) für die Creme", "120 g Butter", "240 ml Milch", "360 g gezuckerte Kondensmilch", "500 g Mascarpone", "400 ml Sahne", "80 g Puderzucker", "1 Prise Vanillezucker", "200 g Karamellkekse zum Schichten und Garnieren"],
     extra: "nichts",
     steps: [
       "Kekse für die Creme fein zerbröseln. Mit Butter, Milch und Kondensmilch bei kleiner Hitze zu einer glatten Creme rühren, abkühlen lassen.",

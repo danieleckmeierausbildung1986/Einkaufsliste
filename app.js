@@ -60,7 +60,7 @@ const SEED = [
   ["Eier", "4 Stück", "Sonstiges", ["pfann"]],
   ["Milch", "740 ml", "Milchprodukte", ["pfann", "biskoff"]],
 
-  ["Karamellkekse (Lotus)", "200 g + Menge für die Creme", "Backzutaten", ["biskoff"]],
+  ["Karamellkekse (Lotus)", "800 g", "Backzutaten", ["biskoff"]],
   ["Gezuckerte Kondensmilch", "360 g", "Milchprodukte", ["biskoff"]],
   ["Mascarpone", "500 g", "Milchprodukte", ["biskoff"]],
   ["Sahne", "400 ml", "Milchprodukte", ["biskoff"]],
@@ -345,7 +345,7 @@ window.addEventListener("storage", (e) => {
 
 // Einmalig: Biskoff Dessert in eine schon gespeicherte Liste übernehmen
 function addBiskoffOnce() {
-  if (localStorage.getItem("einkaufsliste.biskoff")) return;
+  if (localStorage.getItem("einkaufsliste.biskoff2")) return;
   for (const s of seedItems().filter((i) => i.dishes.includes("biskoff"))) {
     const hit = items.find((i) => i.name.toLowerCase() === s.name.toLowerCase());
     if (hit) {
@@ -357,7 +357,7 @@ function addBiskoffOnce() {
     }
   }
   save();
-  localStorage.setItem("einkaufsliste.biskoff", "1");
+  localStorage.setItem("einkaufsliste.biskoff2", "1");
 }
 
 buildFormOptions();
