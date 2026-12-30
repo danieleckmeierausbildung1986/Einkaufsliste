@@ -70,15 +70,17 @@ const RECIPES = {
     ]
   },
   biskoff: {
-    time: "ca. 30 Min. + Kühlen",
+    time: "ca. 30 Min. + mind. 2 Std. kühlen",
     servings: "ca. 8–10 Portionen",
     ingredients: ["600 g Karamellkekse (Lotus) für die Creme", "120 g Butter", "240 ml Milch", "360 g gezuckerte Kondensmilch", "500 g Mascarpone", "400 ml Sahne", "80 g Puderzucker", "1 Prise Vanillezucker", "200 g Karamellkekse zum Schichten und Garnieren"],
     extra: "nichts",
     steps: [
-      "Kekse für die Creme fein zerbröseln. Mit Butter, Milch und Kondensmilch bei kleiner Hitze zu einer glatten Creme rühren, abkühlen lassen.",
-      "Sahne steif schlagen. Mascarpone mit Puderzucker und Vanillezucker glatt rühren, Sahne unterheben.",
-      "In einer Form oder in Gläsern abwechselnd Kekse, Mascarponecreme und Karamellcreme schichten.",
-      "Mindestens 4 Stunden kalt stellen, vor dem Servieren mit Keksbröseln garnieren."
+      "Biscoff-Creme zubereiten: 600 g Karamellkekse fein zerkleinern (Mixer oder im Beutel zerbröseln). 120 g Butter und 240 ml Milch erwärmen, bis die Butter geschmolzen ist. 360 g gezuckerte Kondensmilch unterrühren, dann die Keksbrösel einarbeiten, bis eine glatte Creme entsteht.",
+      "Creme abkühlen lassen (ca. 15 Min.): Sie dickt dabei nach. Sie soll streichfähig, aber nicht heiß sein, bevor sie geschichtet wird.",
+      "Mascarpone-Topping aufschlagen: 500 g Mascarpone, 400 ml Sahne, 80 g Puderzucker und 1 Prise Vanillezucker zusammen cremig aufschlagen, bis die Masse Spuren hält (nicht zu lange, sonst wird sie körnig).",
+      "Schichten: 200 g Karamellkekse grob zerbröseln. In einer großen Schüssel abwechselnd schichten: Keksbrösel, Biscoff-Creme, Mascarpone-Creme, je nach Schüsseltiefe zwei bis drei Lagen.",
+      "Kühl stellen: Mindestens 2 Stunden, besser über Nacht, damit sich die Schichten setzen.",
+      "Garnieren und servieren: Vor dem Servieren mit restlichen Keksbröseln oder ganzen Keksen dekorieren."
     ]
   },
   pfann: {
